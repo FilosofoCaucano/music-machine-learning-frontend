@@ -171,3 +171,69 @@ a:hover {
     width: 100%;
     margin-top: 15px;
 }
+
+
+.education-section {
+    background: var(--background-color);
+    padding: 40px 30px;
+    border-radius: 15px;
+    margin-top: 32px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.7s ease-in-out;
+}
+
+.education-section h2 {
+    color: var(--secondary-color);
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.education-section p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #fff;
+    margin-bottom: 20px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.education-section h3 {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    border-left: 5px solid var(--secondary-color);
+    padding-left: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.education-section ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.education-section li {
+    font-size: 0.95rem;
+    color: #f9f9f9;
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.education-section a {
+    color: var(--secondary-color);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.education-section a:hover {
+    color: #E6C200;
+    text-decoration: underline;
+}

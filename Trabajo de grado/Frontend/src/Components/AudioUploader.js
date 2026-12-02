@@ -1,6 +1,7 @@
 // frontend/src/components/AudioUploader.js
 import React, { useState } from 'react';
 import { Bar } from 'react-chartjs-2';
+import config from '../Config/Config';
 import './AudioUploader.css';
 
 const INSTRUMENT_LABELS = [
@@ -14,7 +15,7 @@ const AudioUploader = () => {
     const [errorMessage, setErrorMessage] = useState('');
     const [results, setResults] = useState(null);
     const [predictedInstrument, setPredictedInstrument] = useState('');
-    const [selectedModel, setSelectedModel] = useState('multiclass');
+    const [selectedModel, setSelectedModel] = useState('cnn');
     const [spectrogram, setSpectrogram] = useState(null);
     const [waveform, setWaveform] = useState(null);
 
@@ -30,7 +31,7 @@ const AudioUploader = () => {
         setAudioFile(file);
     };
 
-    const BACKEND_URL = 'http://127.0.0.1:8000'; // URL del backend
+    const BACKEND_URL = config.apiUrl;
 
     const handleUpload = async () => {
         if (!audioFile) {
@@ -92,7 +93,7 @@ const AudioUploader = () => {
 
             <label>Selecciona un modelo:</label>
             <select value={selectedModel} onChange={handleModelChange} className="model-selector">
-                <option value="multiclass">Multiclass (CNN)</option>
+                <option value="cnn">Multiclass (CNN)</option>
                 <option value="ensemble">Ensamblado</option>
                 <option value="svm">SVM</option>
             </select>
@@ -151,7 +152,7 @@ const AudioUploader = () => {
                 </div>
             )}
 
-            {spectrogram && selectedModel === "multiclass" && (
+            {spectrogram && (
                 <div className="spectrogram-container">
                     <h3 style={{ color: '#8B4513' }}>Espectrograma del Audio</h3>
                     <img src={`data:image/png;base64,${spectrogram}`} alt="Espectrograma" className="spectrogram-image" />
