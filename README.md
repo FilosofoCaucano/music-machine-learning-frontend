@@ -62,3 +62,7 @@ The example recordings come from Freesound and Wikimedia Commons. [`CREDITS.md`]
 ## En español
 
 Esta página reconoce doce instrumentos andinos por su sonido, y todo pasa en tu navegador: el audio no se envía a ninguna parte. Es la aplicación de mi trabajo de grado en la Universidad del Valle. [Pruébala aquí](https://filosofocaucano.github.io/music-machine-learning-frontend/).
+
+## Em português
+
+Esta página reconhece doze instrumentos andinos pelo som, e tudo acontece no seu navegador: o áudio não é enviado a lugar nenhum. É o aplicativo do meu trabalho de conclusão de curso na Universidad del Valle. [Teste aqui](https://filosofocaucano.github.io/music-machine-learning-frontend/?lang=pt).
