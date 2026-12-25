@@ -1,10 +1,11 @@
-// Everything the page says, in both languages.
+// Everything the page says, in its three languages.
 const round = (p) => Math.round(p * 100);
+
+export const languages = { es: 'Español', en: 'English', pt: 'Português' };
 
 export const texts = {
   es: {
     title: '¿Qué instrumento suena? · Kupkwa',
-    other: { lang: 'en', label: 'English' },
     nav: { hearing: 'Cómo oye', results: 'Qué tanto acierta', project: 'El proyecto' },
     skip: 'Ir al contenido',
     question: '¿Qué instrumento suena?',
@@ -74,7 +75,6 @@ export const texts = {
 
   en: {
     title: 'Which instrument is playing? · Kupkwa',
-    other: { lang: 'es', label: 'Español' },
     nav: { hearing: 'How it hears', results: 'How often it is right', project: 'The project' },
     skip: 'Skip to content',
     question: 'Which instrument is playing?',
@@ -139,6 +139,75 @@ export const texts = {
         ['The story, with pictures', 'https://main.dvp96gnnlun1.amplifyapp.com/projects/andean-instruments.html'],
       ],
       credits: 'Recordings in the examples',
+    },
+  },
+
+  pt: {
+    title: 'Que instrumento está tocando? · Kupkwa',
+    nav: { hearing: 'Como ouve', results: 'Quanto acerta', project: 'O projeto' },
+    skip: 'Ir para o conteúdo',
+    question: 'Que instrumento está tocando?',
+    lede: 'Uma rede neural aprendeu a distinguir doze instrumentos andinos pelo som. Toque em um para ouvi-lo, ou teste com uma gravação sua.',
+    choose: 'Escolher um áudio',
+    record: 'Gravar 4 segundos',
+    privacy: 'O áudio não sai do seu navegador.',
+    drop: 'Solte o áudio aqui',
+    model: 'Modelo',
+    models: { cnn: 'Rede neural, aqui', ensemble: 'Conjunto, no servidor', svm: 'SVM, no servidor' },
+    recording: (left) => `Estou ouvindo… ${Math.ceil(left)}`,
+    thinking: 'Escutando…',
+    answer: (instrument, sure) => `${sure ? (instrument.many ? 'São' : 'É') : (instrument.many ? 'Parecem' : 'Parece')} ${instrument.one}`,
+    certainty: (first, second, name) => `${round(first)}% de certeza.${second >= 0.01 ? ` Depois, ${name.toLowerCase()}: ${round(second)}%.` : ''}`,
+    mistake: (instrument) => `Na verdade ${instrument.many ? 'são' : 'é'} ${instrument.one}: aqui a rede se engana.`,
+    noSample: 'Ainda não há uma gravação livre deste instrumento. Se você tiver uma, envie.',
+    play: 'Ouvir',
+    pause: 'Pausar',
+    credit: 'Gravação de',
+    licences: { CC0: 'domínio público' },
+    errors: {
+      silence: 'Esse áudio está em silêncio. Tente outro, ou chegue mais perto do microfone.',
+      microphone: 'Não consegui usar o microfone. Verifique a permissão no navegador, ou escolha um arquivo.',
+      file: 'Não consegui ler esse arquivo como áudio. Tente com um .wav, um .mp3 ou um .m4a.',
+      other: 'Algo não carregou. Verifique a sua conexão e recarregue a página.',
+    },
+    families: { strings: 'Cordas', percussion: 'Percussão', wind: 'Sopros' },
+    listen: (name) => `${name}: ouvir um exemplo`,
+    read: (name) => `${name}: o que é`,
+    stage: 'Os doze instrumentos. A altura de cada pedestal é a probabilidade que a rede lhe dá.',
+    hearing: {
+      title: 'É assim que a rede ouve',
+      of: (name) => (name ? `Estes desenhos vêm do exemplo de ${name.toLowerCase()}.` : 'Estes desenhos vêm do que acabou de tocar.'),
+      picture: ['O som vira desenho', 'Cada coluna é um instante e cada linha, uma altura: o grave embaixo, o agudo em cima. O mais claro é o que soa mais forte.'],
+      filters: ['32 filtros olham para ele', 'Cada um procura uma forma pequena, como uma batida, uma nota longa ou um tremor. Mais duas camadas juntam essas formas em outras maiores.'],
+      numbers: ['Doze números decidem', 'A rede soma vinte medidas do timbre e divide os 100% entre os doze instrumentos. É a altura de cada pedestal.'],
+      low: 'grave',
+      high: 'agudo',
+      seconds: '4 segundos',
+      spectrogram: 'Espectrograma: tempo da esquerda para a direita e tom de baixo para cima.',
+      filtersAlt: 'As respostas dos 32 filtros da primeira camada.',
+    },
+    results: {
+      title: 'E quanto ela acerta?',
+      exam: 'Na prova do trabalho, com 1.380 áudios separados antes do treino:',
+      models: [['Rede neural', '97%'], ['SVM', '93%'], ['Conjunto', '85%']],
+      best: 'A rede é quem escuta nesta página.',
+      outside: (n) => `Com ${n.total} gravações livres que não são desse conjunto:`,
+      key: (n) => [`${n.exact} exatas`, `${n.family} da mesma família`, `${n.missed} erradas`],
+      why: 'Gravações novas são mais difíceis, porque ela aprendeu com poucas por instrumento. Ela sempre responde um dos doze, então com uma voz ou um piano também dirá algum. Vai melhor com um só instrumento e sem ruído.',
+    },
+    project: {
+      title: 'De onde vem',
+      text: [
+        'É o trabalho de conclusão de curso de Willian David Correa Valencia na Universidad del Valle (Colômbia, 2025). Reuniu 6.900 áudios, 575 por instrumento, e comparou três maneiras de reconhecê-los.',
+        'Uma ferramenta assim serve para organizar arquivos sonoros, buscar em coleções de música e ensinar a distinguir timbres.',
+      ],
+      links: [
+        ['Ler o trabalho', 'https://hdl.handle.net/10893/38602'],
+        ['Modelos e API', 'https://github.com/FilosofoCaucano/music-machine-learning-backend'],
+        ['Código desta página', 'https://github.com/FilosofoCaucano/music-machine-learning-frontend'],
+        ['A história, com desenhos', 'https://main.dvp96gnnlun1.amplifyapp.com/projetos/instrumentos-andinos.html'],
+      ],
+      credits: 'Gravações dos exemplos',
     },
   },
 };

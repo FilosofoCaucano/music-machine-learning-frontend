@@ -37,7 +37,10 @@ p { text-wrap: pretty; }
 .bar nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .bar nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .4em; }
 .brand { display: flex; align-items: center; gap: .3rem; min-height: 44px; font: 800 1.25rem/1 var(--display); }
-.toggle { min-height: 44px; padding: 0 .9rem; font: inherit; color: inherit; background: none; border: 2px solid currentColor; cursor: pointer; }
+.langs { display: inline-flex; }
+.langs button { min-width: 44px; min-height: 44px; font: inherit; color: inherit; background: none; border: 2px solid currentColor; cursor: pointer; }
+.langs button + button { border-left: 0; }
+.langs [aria-pressed=true] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .3em; }
 @media (max-width: 760px) { .bar .wide { display: none; } }
 
 /* The question */

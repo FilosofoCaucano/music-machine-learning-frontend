@@ -9,13 +9,14 @@ import { BLOCKS_PER_SECOND, blocks, decode, record } from './audio.js';
 import { instruments, sampleUrl } from './instruments.js';
 import { recognise } from './recognizer/index.js';
 import { askServer } from './services/server.js';
-import { texts } from './texts.js';
+import { languages, texts } from './texts.js';
 
 const FIRST = instruments.find(({ id }) => id === 'quena');
 
 function firstLanguage() {
   const asked = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('lang') || navigator.language;
-  return asked.startsWith('es') ? 'es' : 'en';
+  const code = asked.slice(0, 2).toLowerCase();
+  return code in languages ? code : 'en';
 }
 
 export default function App() {
@@ -31,7 +32,7 @@ export default function App() {
   const t = texts[lang];
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
     document.title = t.title;
     localStorage.setItem('lang', lang);
   }, [lang, t]);
@@ -117,7 +118,7 @@ export default function App() {
     <>
       <a className="skip" href="#hearing">{t.skip}</a>
       <div className="hero" onDragOver={(event) => event.preventDefault()} onDrop={drop}>
-        <Bar t={t} onLanguage={() => setLang(t.other.lang)} />
+        <Bar t={t} lang={lang} onLanguage={setLang} />
         <main>
           <Ask
             t={t} lang={lang} state={state} playing={playing} model={model}
