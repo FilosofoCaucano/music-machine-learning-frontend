@@ -8,7 +8,7 @@ A neural network that recognises twelve instruments of Andean music by their sou
 
 **[Try it here](https://filosofocaucano.github.io/music-machine-learning-frontend/)** · [The story of the project, with pictures](https://main.dvp96gnnlun1.amplifyapp.com/projects/andean-instruments.html)
 
-Tap an instrument to hear an example, choose a recording, or record four seconds with your microphone. The page then names the instrument and shows what the network heard. The audio never leaves your device, and the page is in Spanish and English.
+Tap an instrument to hear an example, choose a recording, or record four seconds with your microphone. The page then names the instrument and shows what the network heard. The audio never leaves your device, and the page is in Spanish, English and Portuguese.
 
 It is part of my [undergraduate thesis](https://hdl.handle.net/10893/38602) (Universidad del Valle, Colombia, 2025). The training notebooks, the other two models and the API are in [music-machine-learning-backend](https://github.com/FilosofoCaucano/music-machine-learning-backend).
 

@@ -50,13 +50,22 @@ test('explains what is wrong with a file', async () => {
   expect(await status()).toBe(texts.es.errors.file);
 });
 
-test('fits in a phone in both languages', async () => {
+test('fits in a phone in its three languages', async () => {
   const extra = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(await extra()).toBeLessThanOrEqual(0);
-  await page.locator('.toggle').click();
-  expect(await page.locator('h1').innerText()).toBe(texts.en.question);
-  expect(await page.title()).toBe(texts.en.title);
-  expect(await extra()).toBeLessThanOrEqual(0);
+  for (const lang of ['en', 'pt', 'es']) {
+    await page.locator(`.langs [lang=${lang}]`).click();
+    expect(await page.locator('h1').innerText()).toBe(texts[lang].question);
+    expect(await page.title()).toBe(texts[lang].title);
+    expect(await extra()).toBeLessThanOrEqual(0);
+  }
+});
+
+test('says everything in the three languages', () => {
+  const shape = (value) => (value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, inside]) => [key, shape(inside)])) : typeof value);
+  expect(shape(texts.en)).toEqual(shape(texts.es));
+  expect(shape(texts.pt)).toEqual(shape(texts.es));
+  for (const { es, en, pt } of instruments) for (const words of [es, en, pt]) expect(words.name && words.one && words.about).toBeTruthy();
 });
 
 test('has no errors in the console', () => expect(problems).toEqual([]));
