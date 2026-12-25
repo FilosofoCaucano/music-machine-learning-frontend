@@ -2,6 +2,8 @@
 
 # Andean Musical Instrument Recognition — Web App
 
+[![build](https://github.com/FilosofoCaucano/music-machine-learning-frontend/actions/workflows/build.yml/badge.svg)](https://github.com/FilosofoCaucano/music-machine-learning-frontend/actions/workflows/build.yml)
+
 React app that takes a `.wav` recording, identifies which of 12 instruments used in Andean music is playing, and shows the probabilities, spectrogram and waveform.
 
 **[The story of this project, with pictures](https://main.dvp96gnnlun1.amplifyapp.com/projects/andean-instruments.html)**
