@@ -41,6 +41,7 @@ export default function Ask({ t, lang, state, playing, model, onModel, onFile, o
             ref={input} type="file" accept="audio/*" hidden
             onChange={({ target }) => { if (target.files[0]) onFile(target.files[0]); target.value = ''; }}
           />
+          {!asked && model === 'cnn' && <p className="privacy">{t.privacy}</p>}
         </div>
         {SERVER && (
           <label className="model">{t.model}
@@ -49,7 +50,6 @@ export default function Ask({ t, lang, state, playing, model, onModel, onFile, o
             </select>
           </label>
         )}
-        {!asked && model === 'cnn' && <p className="privacy">{t.privacy}</p>}
       </div>
       {asked && <About t={t} lang={lang} instrument={example ?? winner} winner={winner} example={example} />}
     </section>
